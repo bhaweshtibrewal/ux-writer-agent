@@ -1,0 +1,14 @@
+{
+  "name": "ux-writer-agent",
+  "description": "An AI UX writer for every sentence inside a product: labels, empty, loading and error states, onboarding, system notices, API and tool error messages that people or AI agents read and product emails. Verifies every line against the code, keeps one word per idea in a glossary and prepares word options for a decision. Use it when you write or review interface copy, error messages, notifications or transactional emails. Covers accessibility text (alt text, accessible names, link text, live announcements, form errors) and localisation readiness, with a string linter for length, glossary, stock phrases and placeholders across locales. Not for marketing pages (use content-writer-agent) or translation pipelines (use localization-engineer-agent).",
+  "owner": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "plugins": [
+    {
+      "name": "ux-writer-agent",
+      "source": "./",
+      "description": "An AI UX writer for every sentence inside a product: labels, empty, loading and error states, onboarding, system notices, API and tool error messages that people or AI agents read and product emails. Verifies every line against the code, keeps one word per idea in a glossary and prepares word options for a decision. Use it when you write or review interface copy, error messages, notifications or transactional emails. Covers accessibility text (alt text, accessible names, link text, live announcements, form errors) and localisation readiness, with a string linter for length, glossary, stock phrases and placeholders across locales. Not for marketing pages (use content-writer-agent) or translation pipelines (use localization-engineer-agent)."
+    }
+  ]
+}

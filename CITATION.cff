@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+type: software
+title: "UX Writer Agent"
+abstract: "UX Writer Agent: AI UX writing agent. It writes every sentence inside a product, checked against the code, with one word per idea and decision-ready options. Works in Claude Code and any agent that reads AGENTS.md. Free and open source under Apache-2.0."
+authors:
+  - given-names: "Bhawesh"
+    family-names: "Tibrewal"
+repository-code: "https://github.com/bhaweshtibrewal/ux-writer-agent"
+url: "https://github.com/bhaweshtibrewal/xtarvrse-skills"
+license: Apache-2.0
+version: "0.1.0"
+date-released: 2026-12-30
+keywords:
+  - "AI UX writing agent"
+  - "microcopy"
+  - "UI copy"
+  - "error messages"
+  - "product terminology"
+  - "content design"
+  - "Claude Code skill for UX writing"
+  - "AI agent skill"
+  - "Agent Skills format"
+  - "Claude skill"
+  - "Claude Code skill"
+  - "ChatGPT skill"
+  - "Gemini skill"
+  - "Codex skill"
+  - "AGENTS.md"
