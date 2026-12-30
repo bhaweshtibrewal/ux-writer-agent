@@ -1,7 +1,7 @@
 {
   "name": "ux-writer-agent",
   "description": "Use when the words inside a product need writing or fixing: an error message, an empty or loading state, a button or confirmation dialog, an onboarding checklist, a usage-limit notice, a welcome or password reset email or the errors an API returns to AI agents. Also for alt text and accessible names and for checking en.json against other locales before translation. Checks each line against the code, keeps one word per idea in a glossary and offers options with a pick. Includes a string linter for length, glossary words, stock phrases and placeholders. Not for marketing pages (use content-writer-agent) or translation pipelines (use localization-engineer-agent).",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "author": {
     "name": "Bhawesh Tibrewal"
   },

@@ -2,6 +2,18 @@
 
 All notable changes to UX Writer are listed here. Versions follow semantic versioning.
 
+## v0.4.1
+
+Fixes to `string_lint.py`. Some of these gave a false "all good", so run it again on files you passed before.
+
+- Fixed: a translation that lost `{0}`, `%1$s`, `%.2f` or `%@` passed. These placeholders are compared now, also inside plural branches.
+- Fixed: a translated ICU keyword passed (`autre` for `other`), although the app fails on it. A message without `other`, an unknown plural keyword and changed `select` keywords are now problems.
+- Fixed: a TS or JS file with several keys on one line gave "0 strings, 0 problems". Any layout is read now. Two groups with the same key no longer hide each other, so nested keys are now written `a.b`, also in your limits file.
+- Fixed: a file without strings passed. That is now exit 2.
+- Fixed: a glossary saved by Excel was read as empty. A glossary without the column `do_not_use` or without words now stops the run.
+- Fixed: lists in JSON files were skipped. Values that are not text are named as not checked.
+- Fixed: an empty translation, a limit for a key that does not exist and a phrase with a curly apostrophe passed.
+
 ## v0.4.0
 
 - The worked example is corrected: what it says now follows from its own numbers and sources.
