@@ -118,27 +118,27 @@
 <line x1="1025.8" y1="72.2" x2="1093.5" y2="232.0" stroke="#F08BB4" stroke-opacity="0.35" stroke-width="1.2"/>
 <line x1="729.6" y1="115.1" x2="939.2" y2="102.6" stroke="#F08BB4" stroke-opacity="0.35" stroke-width="1.2"/>
 <line x1="729.6" y1="115.1" x2="1025.8" y2="72.2" stroke="#F08BB4" stroke-opacity="0.35" stroke-width="1.2"/>
-<circle cx="1178.4" cy="166.9" r="20" fill="url(#halo)"/>
+<circle cx="1178.4" cy="166.9" r="20" fill="#F08BB4" fill-opacity=".14"/>
 <circle cx="1178.4" cy="166.9" r="4.2" fill="#F08BB4"/>
-<circle cx="1178.4" cy="166.9" r="9" fill="none" stroke="#F08BB4" stroke-opacity=".45"/>
-<circle cx="1022.4" cy="304.3" r="20" fill="url(#halo)"/>
+<circle cx="1178.4" cy="166.9" r="9" fill="none" stroke="#F08BB4" stroke-opacity=".5"/>
+<circle cx="1022.4" cy="304.3" r="20" fill="#F08BB4" fill-opacity=".14"/>
 <circle cx="1022.4" cy="304.3" r="4.2" fill="#F08BB4"/>
-<circle cx="1022.4" cy="304.3" r="9" fill="none" stroke="#F08BB4" stroke-opacity=".45"/>
-<circle cx="939.2" cy="102.6" r="20" fill="url(#halo)"/>
+<circle cx="1022.4" cy="304.3" r="9" fill="none" stroke="#F08BB4" stroke-opacity=".5"/>
+<circle cx="939.2" cy="102.6" r="20" fill="#F08BB4" fill-opacity=".14"/>
 <circle cx="939.2" cy="102.6" r="4.2" fill="#F08BB4"/>
-<circle cx="939.2" cy="102.6" r="9" fill="none" stroke="#F08BB4" stroke-opacity=".45"/>
-<circle cx="1093.5" cy="232.0" r="20" fill="url(#halo)"/>
+<circle cx="939.2" cy="102.6" r="9" fill="none" stroke="#F08BB4" stroke-opacity=".5"/>
+<circle cx="1093.5" cy="232.0" r="20" fill="#F08BB4" fill-opacity=".14"/>
 <circle cx="1093.5" cy="232.0" r="4.2" fill="#F08BB4"/>
-<circle cx="1093.5" cy="232.0" r="9" fill="none" stroke="#F08BB4" stroke-opacity=".45"/>
-<circle cx="1032.4" cy="274.5" r="20" fill="url(#halo)"/>
+<circle cx="1093.5" cy="232.0" r="9" fill="none" stroke="#F08BB4" stroke-opacity=".5"/>
+<circle cx="1032.4" cy="274.5" r="20" fill="#F08BB4" fill-opacity=".14"/>
 <circle cx="1032.4" cy="274.5" r="4.2" fill="#F08BB4"/>
-<circle cx="1032.4" cy="274.5" r="9" fill="none" stroke="#F08BB4" stroke-opacity=".45"/>
-<circle cx="1025.8" cy="72.2" r="20" fill="url(#halo)"/>
+<circle cx="1032.4" cy="274.5" r="9" fill="none" stroke="#F08BB4" stroke-opacity=".5"/>
+<circle cx="1025.8" cy="72.2" r="20" fill="#F08BB4" fill-opacity=".14"/>
 <circle cx="1025.8" cy="72.2" r="4.2" fill="#F08BB4"/>
-<circle cx="1025.8" cy="72.2" r="9" fill="none" stroke="#F08BB4" stroke-opacity=".45"/>
-<circle cx="729.6" cy="115.1" r="20" fill="url(#halo)"/>
+<circle cx="1025.8" cy="72.2" r="9" fill="none" stroke="#F08BB4" stroke-opacity=".5"/>
+<circle cx="729.6" cy="115.1" r="20" fill="#F08BB4" fill-opacity=".14"/>
 <circle cx="729.6" cy="115.1" r="4.2" fill="#F08BB4"/>
-<circle cx="729.6" cy="115.1" r="9" fill="none" stroke="#F08BB4" stroke-opacity=".45"/>
+<circle cx="729.6" cy="115.1" r="9" fill="none" stroke="#F08BB4" stroke-opacity=".5"/>
 <circle cx="725.8" cy="56.7" r="1.1" fill="#7C776E" fill-opacity=".5"/>
 <circle cx="501.9" cy="121.1" r="0.7" fill="#7C776E" fill-opacity=".5"/>
 <circle cx="1234.0" cy="69.9" r="0.6" fill="#7C776E" fill-opacity=".5"/>
@@ -202,9 +202,9 @@
 <rect width="1280" height="400" fill="url(#fade)"/>
 </g>
 <rect x=".5" y=".5" width="1279" height="399" rx="18" fill="none" stroke="#2A2A31"/>
-<rect x="56" y="52" width="278" height="30" rx="15" fill="#15151A" stroke="#2A2A31"/>
+<rect x="56" y="52" width="404" height="30" rx="15" fill="#15151A" stroke="#2A2A31"/>
 <circle cx="73" cy="67" r="4.5" fill="#F08BB4"/>
-<text x="87" y="72" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="1.4" fill="#B9B4AA">XTARVRSE SKILLS  ·  DESIGN</text>
+<text x="87" y="72" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="1.4" fill="#B9B4AA">BHAWESH TIBREWAL  ·  AI AGENT  ·  DESIGN</text>
 <text x="53" y="189" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="60" font-weight="700" letter-spacing="-1.8" fill="#F6F3EC">UX Writer Agent</text>
 <text x="56" y="236" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" fill="#B9B4AA">Every sentence inside a product, checked against the code</text>
 <rect x="56.5" y="303.5" width="506" height="41" rx="20" fill="#15151A" stroke="#2A2A31"/>
