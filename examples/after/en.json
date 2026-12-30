@@ -7,7 +7,7 @@
       "confirm": "Delete project",
       "cancel": "Keep project",
       "success": "\"{projectName}\" deleted.",
-      "error": "We could not delete \"{projectName}\". Check your connection and try again. Nothing was deleted."
+      "error": "We could not confirm that \"{projectName}\" was deleted. Check your connection and reload the page."
     }
   },
   "upload": {

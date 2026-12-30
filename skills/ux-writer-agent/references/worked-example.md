@@ -22,7 +22,7 @@ support. Only admins see the button.
 | Confirm button | confirm | Delete project |
 | Cancel button | confirm | Keep project |
 | Success (live region, polite) | done | "{projectName}" deleted. |
-| Error | network fails | We could not delete "{projectName}". Check your connection and try again. Nothing was deleted. |
+| Error | network fails | We could not confirm that "{projectName}" was deleted. Check your connection and reload the page. |
 
 Why "Delete project" on the button and not "Yes": the button names the verb and the object so it makes sense alone.
 
