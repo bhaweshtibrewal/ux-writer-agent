@@ -1,6 +1,6 @@
 {
   "description": "UX Writer Agent: AI UX writing agent, a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It writes every sentence inside a product: labels, empty, loading and error states, onboarding, system notices, product emails and the API and tool error messages people or AI agents read. Apache-2.0.",
-  "homepage": "https://bhaweshtibrewal.github.io/xtarvrse-skills/ux-writer-agent/",
+  "homepage": "https://bhaweshtibrewal.com/ai-agents/ux-writer-agent/",
   "topics": [
     "ux-writing",
     "microcopy",
