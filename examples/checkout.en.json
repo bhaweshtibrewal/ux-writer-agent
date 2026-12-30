@@ -1,0 +1,7 @@
+{
+  "cart": {
+    "total": "Total for {count, plural, one {# item} other {# items}}: {amount}",
+    "pay": "Pay {amount}",
+    "saved": "Card ending {last4} saved."
+  }
+}

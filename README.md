@@ -1,25 +1,106 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img src="assets/banner-light.png" alt="UX Writer Agent: Every sentence inside a product, checked against the code. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
+  <img src="assets/header-light.png" alt="UX Writer Agent: Every sentence inside a product, checked against the code. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # UX Writer Agent: AI UX writing agent
 
-[![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3B82F6?style=flat-square)](LICENSE) [![version: 0.1.0](https://img.shields.io/badge/version-0.1.0-8B5CF6?style=flat-square)](CHANGELOG.md) [![Checks](https://img.shields.io/github/actions/workflow/status/bhaweshtibrewal/ux-writer-agent/check.yml?style=flat-square&label=checks)](https://github.com/bhaweshtibrewal/ux-writer-agent/actions/workflows/check.yml) [![GitHub stars](https://img.shields.io/github/stars/bhaweshtibrewal/ux-writer-agent?style=flat-square&logo=github&color=E8B25B)](https://github.com/bhaweshtibrewal/ux-writer-agent/stargazers) [![Last commit](https://img.shields.io/github/last-commit/bhaweshtibrewal/ux-writer-agent?style=flat-square&color=10B981)](https://github.com/bhaweshtibrewal/ux-writer-agent/commits/main) [![format: Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-F97316?style=flat-square)](skills/ux-writer-agent/SKILL.md)
+<h3>The UX writer that reads your code before it writes a word.</h3>
 
-**Works with**
+Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-![Claude Code](https://img.shields.io/badge/Claude%20Code-D97757?style=flat-square&logo=claude&logoColor=white) ![ChatGPT](https://img.shields.io/badge/ChatGPT-10A37F?style=flat-square&logo=openai&logoColor=white) ![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white) ![Codex](https://img.shields.io/badge/Codex-111111?style=flat-square&logo=openai&logoColor=white) ![Cursor](https://img.shields.io/badge/Cursor-000000?style=flat-square&logo=cursor&logoColor=white) ![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-24292F?style=flat-square&logo=githubcopilot&logoColor=white)
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.2.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/ux-writer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
-[Install](#quick-install) · [MCP](#use-it-over-mcp) · [What it does](#what-it-does) · [First run](#first-run) · [Use it with](#use-it-with) · [Examples](#example-prompts) · [When to use it](#when-to-use-it) · [All crew members](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [Connect with Bhawesh](#about-the-maker)
+<h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">All 115 AI agents</a></h3>
+
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of string_lint.py: nine problems named by file and key, then none after the fixes." width="100%"></picture></p>
 
 </div>
 
 **UX Writer Agent** is a free, open-source AI agent skill. It writes every sentence inside a product, checked against the code, with one word per idea and decision-ready options. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+## What it does
+
+<h3>No stock phrases</h3>
+
+<img align="right" src="assets/row-1.svg" alt="No stock phrases: a captured run" width="470">
+
+It flags "oops", "something went wrong" and other filler, so every error says what happened and what to do next.
+
+<br clear="all">
+
+<h3>Placeholders match in every locale</h3>
+
+<img align="right" src="assets/row-2.svg" alt="Placeholders match in every locale: a captured run" width="470">
+
+It compares each locale with the base file and names the key where a placeholder or a whole string went missing.
+
+<br clear="all">
+
+<h3>One word per idea</h3>
+
+<img align="right" src="assets/row-3.svg" alt="One word per idea: a captured run" width="470">
+
+Give it your glossary and it names every string that still uses a word you retired.
+
+<br clear="all">
+
+<h3>House punctuation, your call</h3>
+
+<img align="right" src="assets/row-4.svg" alt="House punctuation, your call: a captured run" width="470">
+
+A long dash or a comma before the final "and" fails the run by default. One flag switches either rule.
+
+<br clear="all">
+
+**What it won't do:** marketing pages (use the [Content Writer Agent](https://github.com/bhaweshtibrewal/content-writer-agent)) or translation pipelines (use the [Localization Engineer Agent](https://github.com/bhaweshtibrewal/localization-engineer-agent)).
+
+<details>
+<summary><b>Everything it does, in full</b></summary>
+
+The UX Writer agent owns the words inside the product and checks each one against the code.
+
+Every string follows configurable house writing defaults: the outcome or action first, one idea per string, terms
+defined on first use, no long dashes, no comma before the final "and" and no hype words. A product's own style guide
+replaces them.
+
+1. **Code-first truth.** Every sentence is true in every state where it shows.
+2. **Patterns.** Errors, empty states, notices, agent and API messages, confirmation dialogs, success messages and
+   emails.
+3. **Glossary and options.** One word per idea and option sets with a pick.
+4. **Accessibility text.** Alt text, names for icon buttons, link text, live announcements and form errors.
+5. **Localisation readiness.** No concatenation, ICU plurals, room to grow and locale formatting.
+6. **String linter.** `string_lint.py` flags length, glossary words, stock phrases and placeholder mismatches across
+   locales.
+7. **House punctuation.** `string_lint.py` now fails by default (exit 1) on a long dash or a comma before the final
+   "and" or "or" in any string. To switch either one, set `long_dash: allow` or `serial_comma: off` in
+   `.crew/profile.md` (shared keys every crew member reads), or pass `--long-dash allow` or `--serial-comma off` for one
+   run. A flag you type wins over the profile.
+8. **Self-setup.** On first use it reads `.crew/profile.md` and `.crew/ux-writer-agent.md`, detects what it can and
+   asks at most 5 questions with defaults (never a secret, never over your edits).
+
+</details>
+
+<details>
+<summary><b>Repeat the runs on this page</b></summary>
+
+Every terminal on this page is a captured run of the files in this repo. Nothing in it was edited, long lines are only
+wrapped. To repeat them:
+
+```bash
+git clone https://github.com/bhaweshtibrewal/ux-writer-agent
+cd ux-writer-agent/examples
+python3 ../skills/ux-writer-agent/scripts/string_lint.py before/en.json --compare before/fr.json --glossary glossary.csv
+python3 ../skills/ux-writer-agent/scripts/string_lint.py after/en.json --compare after/fr.json --glossary glossary.csv
+python3 ../skills/ux-writer-agent/scripts/string_lint.py errors.json
+python3 ../skills/ux-writer-agent/scripts/string_lint.py checkout.en.json --compare checkout.fr.json
+python3 ../skills/ux-writer-agent/scripts/string_lint.py settings.json --glossary glossary.csv
+python3 ../skills/ux-writer-agent/scripts/string_lint.py notices.json
+```
+
+</details>
 
 ## Quick install
 
@@ -45,28 +126,8 @@ claude mcp add crew -- npx -y bhaweshtibrewal-crew
 
 Setup lines for other clients are in the [MCP server README](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew#readme).
 
-## What it does
-
-The UX Writer agent owns the words inside the product and checks each one against the code.
-
-Every string follows configurable house writing defaults: the outcome or action first, one idea per string, terms
-defined on first use, no long dashes, no comma before the final "and" and no hype words. A product's own style guide
-replaces them.
-
-1. **Code-first truth.** Every sentence is true in every state where it shows.
-2. **Patterns.** Errors, empty states, notices, agent and API messages, confirmation dialogs, success messages and
-   emails.
-3. **Glossary and options.** One word per idea and option sets with a pick.
-4. **Accessibility text.** Alt text, names for icon buttons, link text, live announcements and form errors.
-5. **Localisation readiness.** No concatenation, ICU plurals, room to grow and locale formatting.
-6. **String linter.** `string_lint.py` flags length, glossary words, stock phrases and placeholder mismatches across
-   locales.
-7. **House punctuation.** `string_lint.py` now fails by default (exit 1) on a long dash or a comma before the final
-   "and" or "or" in any string. To switch either one, set `long_dash: allow` or `serial_comma: off` in
-   `.crew/profile.md` (shared keys every crew member reads), or pass `--long-dash allow` or `--serial-comma off` for one
-   run. A flag you type wins over the profile.
-8. **Self-setup.** On first use it reads `.crew/profile.md` and `.crew/ux-writer-agent.md`, detects what it can and
-   asks at most 5 questions with defaults (never a secret, never over your edits).
+<details>
+<summary><b>First run, how it works and the rules it follows</b></summary>
 
 ## First run
 
@@ -75,6 +136,29 @@ Install it and ask for a task. The first time, it looks for `.crew/profile.md` (
 at most 5 short questions with a default for each and shows what it will save before saving it. Say "skip" to use the
 defaults and get the task done now, or "reconfigure" later to change the answers. It never stores a secret (only the
 name of an environment variable) and never overwrites a line you edited.
+
+## How it works
+
+1. The skill is one folder: `skills/ux-writer-agent/SKILL.md` plus 6 reference files and 1 standard-library script that load only when a step needs them.
+2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
+3. It follows the written workflow step by step and asks only for what is missing.
+4. The skill is plain Markdown: no binary, no background process and no account.
+
+## Rules it follows
+
+From `SKILL.md`, word for word:
+
+- Work in short, plain sentences.
+- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
+- Open the code first. If a line describes behaviour, confirm that behaviour in the function responsible.
+- Promise only what ships. Show only figures that are final, measured and public.
+- If a test asserts the exact text, update the text and the test in the same change.
+- Copy that the owner must approve (emails sent under a person's name, legal wording, pricing) is prepared as options, not shipped.
+
+</details>
+
+<details>
+<summary><b>When to use it and example prompts</b></summary>
 
 ## When to use it
 
@@ -105,23 +189,10 @@ Run scripts/string_lint.py on locales/en.json against fr.json and de.json with o
 Write the confirmation dialog, success message and error for deleting a project, plus the accessible name for the delete icon.
 ```
 
-## How it works
+</details>
 
-1. The skill is one folder: `skills/ux-writer-agent/SKILL.md` plus 6 reference files and 1 standard-library script that load only when a step needs them.
-2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
-3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown: no binary, no background process and no account.
-
-## Rules it follows
-
-From `SKILL.md`, word for word:
-
-- Work in short, plain sentences.
-- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
-- Open the code first. If a line describes behaviour, confirm that behaviour in the function responsible.
-- Promise only what ships. Show only figures that are final, measured and public.
-- If a test asserts the exact text, update the text and the test in the same change.
-- Copy that the owner must approve (emails sent under a person's name, legal wording, pricing) is prepared as options, not shipped.
+<details>
+<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
 
 ## Use it with
 
@@ -129,7 +200,7 @@ UX Writer Agent is one folder in the open Agent Skills format (`skills/ux-writer
 
 | Where | How to add it | Docs |
 |---|---|---|
-| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/xtarvrse-skills` then `/plugin install ux-writer-agent@xtarvrse-skills` or copy `skills/ux-writer-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
+| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/ai-agents` then `/plugin install ux-writer-agent@bhaweshtibrewal` or copy `skills/ux-writer-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
 | Claude apps (web, desktop, mobile) | Zip `skills/ux-writer-agent/` and upload it as a skill, with code execution on | [Using skills](https://support.claude.com/en/articles/12512180-using-skills-in-claude) |
 | Claude API | Upload the folder with the Skills API (`/v1/skills`) | [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) |
 | ChatGPT (Business, Enterprise, Healthcare and Edu) | Skills, then Add, then Upload from your computer | [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) |
@@ -152,15 +223,20 @@ mkdir -p ~/.agents/skills && cp -R ux-writer-agent/skills/ux-writer-agent ~/.age
 
 Helper scripts run only where the agent can run code. The Gemini app and the Claude API give them no internet access.
 
+</details>
+
+<details>
+<summary><b>FAQ</b></summary>
+
 ## FAQ
 
 ### What is UX Writer Agent?
 
-UX Writer Agent is a free, open-source AI agent skill published as part of Xtarvrse Skills. It writes every sentence inside a product, checked against the code, with one word per idea and decision-ready options.
+UX Writer Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It writes every sentence inside a product, checked against the code, with one word per idea and decision-ready options.
 
 ### Is UX Writer Agent a Claude skill?
 
-Yes. UX Writer Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the Xtarvrse marketplace.
+Yes. UX Writer Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the crew marketplace.
 
 ### Does UX Writer Agent work with ChatGPT and Gemini?
 
@@ -182,13 +258,18 @@ Run `npx skills add bhaweshtibrewal/ux-writer-agent`. The other routes are under
 
 Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too.
 
+</details>
+
+<details>
+<summary><b>Every install route</b></summary>
+
 ## Install
 
-### 1. From the Xtarvrse marketplace (all skills)
+### 1. From the crew marketplace (all agents)
 
 ```text
-/plugin marketplace add bhaweshtibrewal/xtarvrse-skills
-/plugin install ux-writer-agent@xtarvrse-skills
+/plugin marketplace add bhaweshtibrewal/ai-agents
+/plugin install ux-writer-agent@bhaweshtibrewal
 ```
 
 ### 2. From this repo alone
@@ -220,6 +301,11 @@ tool is under [Use it with](#use-it-with). An agent that does not load skills ca
 
 Installer commands change between versions. If one fails, check it against your tool's docs.
 
+</details>
+
+<details>
+<summary><b>Repo layout and checks</b></summary>
+
 ## Repo layout
 
 ```text
@@ -233,7 +319,7 @@ tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/marketplace.json   single-plugin marketplace
 .github/workflows/check.yml       CI: lint, skill format check, gitleaks
 CHANGELOG.md                      release notes
-assets/                           banner and social preview images
+assets/                           header, demo and social preview images
 llms.txt                          a short map of this repo for coding agents
 CITATION.cff                      how to cite this repo
 .github/repo-meta.json            GitHub description and topics
@@ -250,6 +336,8 @@ pip install skills-ref && agentskills validate skills/ux-writer-agent   # the sk
 
 In CI the word list comes from the `CHECK_BANNED_WORDS` repo secret (the words themselves, one per line) and the
 allow list from the `CHECK_ALLOW_PATTERNS` repo secret (one pattern per line).
+
+</details>
 
 ## About the maker
 
@@ -269,4 +357,4 @@ Apache License 2.0. See `LICENSE` and `NOTICE`. To cite this repo, use `CITATION
 
 UX Writer Agent, Copyright 2026 Bhawesh Tibrewal.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/ai-agents) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)

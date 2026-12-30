@@ -1,13 +1,13 @@
 ---
 name: ux-writer-agent
 description: >-
-  An AI UX writer for every sentence inside a product: labels, empty, loading and error states, onboarding, system notices, API and tool error messages that people or AI agents read and product emails. Verifies every line against the code, keeps one word per idea in a glossary and prepares word options for a decision. Use it when you write or review interface copy, error messages, notifications or transactional emails. Covers accessibility text (alt text, accessible names, link text, live announcements, form errors) and localisation readiness, with a string linter for length, glossary, stock phrases and placeholders across locales. Not for marketing pages (use content-writer-agent) or translation pipelines (use localization-engineer-agent).
+  Use when the words inside a product need writing or fixing: an error message, an empty or loading state, a button or confirmation dialog, an onboarding checklist, a usage-limit notice, a welcome or password reset email or the errors an API returns to AI agents. Also for alt text and accessible names and for checking en.json against other locales before translation. Checks each line against the code, keeps one word per idea in a glossary and offers options with a pick. Includes a string linter for length, glossary words, stock phrases and placeholders. Not for marketing pages (use content-writer-agent) or translation pipelines (use localization-engineer-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/ux-writer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # UX Writer Agent
@@ -162,8 +162,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `ux-writer-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/ux-writer-agent and opens a pull request that adds the
-  text to `skills/ux-writer-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/ux-writer-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 

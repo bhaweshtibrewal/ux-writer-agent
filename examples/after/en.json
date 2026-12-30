@@ -1,0 +1,16 @@
+{
+  "project": {
+    "delete": {
+      "button": "Delete project",
+      "title": "Delete \"{projectName}\"?",
+      "body": "This deletes the project and its {count, plural, one {# task} other {# tasks}} now. Files can be restored by support for 30 days.",
+      "confirm": "Delete project",
+      "cancel": "Keep project",
+      "success": "\"{projectName}\" deleted.",
+      "error": "We could not delete \"{projectName}\". Check your connection and try again. Nothing was deleted."
+    }
+  },
+  "upload": {
+    "limit": "You can upload photos, videos and documents, up to {max} MB each."
+  }
+}

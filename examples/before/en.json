@@ -1,0 +1,16 @@
+{
+  "project": {
+    "delete": {
+      "button": "Delete project",
+      "title": "Delete \"{projectName}\"?",
+      "body": "This deletes the workspace and its {count, plural, one {# task} other {# tasks}} now. Files can be restored by support for 30 days.",
+      "confirm": "Delete project",
+      "cancel": "Keep project",
+      "success": "\"{projectName}\" deleted.",
+      "error": "Oops, something went wrong. Please try again later."
+    }
+  },
+  "upload": {
+    "limit": "You can upload photos, videos,\u0020and documents \u2014 up to {max} MB each."
+  }
+}

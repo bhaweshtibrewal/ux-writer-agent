@@ -1,0 +1,16 @@
+{
+  "project": {
+    "delete": {
+      "button": "Supprimer le projet",
+      "title": "Supprimer « {projectName} » ?",
+      "body": "Cette action supprime le projet et {count, plural, one {# tâche} other {# tâches}} maintenant. L'assistance peut restaurer les fichiers pendant 30 jours.",
+      "confirm": "Supprimer le projet",
+      "cancel": "Garder le projet",
+      "success": "« {projectName} » supprimé.",
+      "error": "Nous n'avons pas pu supprimer « {projectName} ». Vérifiez votre connexion et réessayez. Rien n'a été supprimé."
+    }
+  },
+  "upload": {
+    "limit": "Vous pouvez importer des photos, des vidéos et des documents, jusqu'à {max} Mo chacun."
+  }
+}

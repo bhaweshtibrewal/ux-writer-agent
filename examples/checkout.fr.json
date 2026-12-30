@@ -1,0 +1,6 @@
+{
+  "cart": {
+    "total": "Total : {amount}",
+    "pay": "Payer {amount}"
+  }
+}
