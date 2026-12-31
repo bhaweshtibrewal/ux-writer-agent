@@ -2,6 +2,12 @@
 
 All notable changes to UX Writer are listed here. Versions follow semantic versioning.
 
+## v0.4.2
+
+- The page has a new title: "UX Writer: clear words for every button, error and empty page". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.4.1
 
 Fixes to `string_lint.py`. Some of these gave a false "all good", so run it again on files you passed before.
