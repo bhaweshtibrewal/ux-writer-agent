@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="UX Writer Agent: Every sentence inside a product, checked against the code. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="UX Writer Agent: The UX writer that reads your code before it writes a word. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # UX Writer Agent: AI UX writing agent
@@ -56,9 +56,6 @@ A long dash or a comma before the final "and" fails the run by default. One flag
 <br clear="all">
 
 **What it won't do:** marketing pages (use the [Content Writer Agent](https://github.com/bhaweshtibrewal/content-writer-agent)) or translation pipelines (use the [Localization Engineer Agent](https://github.com/bhaweshtibrewal/localization-engineer-agent)).
-
-**What the script does not see:** `string_lint.py` checks length, glossary words, stock phrases and punctuation in the base file only. Translations are checked for keys, placeholders and ICU keywords.
-It does not see texts built by code in a TS or JS file (it names those keys) or how wide a text is on the screen.
 
 <details>
 <summary><b>Everything it does, in full</b></summary>
