@@ -93,3 +93,43 @@ def test_limits_read_text_numbers_and_unknown_keys():
 def test_lists_and_empty_translations():
     code, text = run({"en.json": {"l": ["Oops"], "k": "Save", "n": 3}, "fr.json": {"l": ["Fin"], "k": ""}}, "en.json", "--compare", "fr.json")
     assert code == 1 and "l.0 | stock" in text and "k | empty in this locale" in text and "NOT CHECKED" in text, text
+
+
+# Found by running the script on ordinary message files on 2 January 2027.
+def test_length_counts_what_a_reader_sees():
+    for text, seen in (("{count, plural, one {# file} other {# files}} left", 12), ("Due {day, date, short}", 4), ("{{n, number}} of {0} for %1$s", 9), ("Pay %.2f now", 8),
+                       ("{who, select, a {He has {n, plural, one {# cat} other {# cats}}} other {They}}", 13), ("Hi %(name)s", 3), ("Save {it", 8)):
+        assert sl.lint({"k": text}, max_len=seen, stock=[]) == [], text
+        assert f"{seen} characters, over the {seen - 1} limit" in str(sl.lint({"k": text}, max_len=seen - 1, stock=[])), (text, sl.lint({"k": text}, max_len=seen - 1, stock=[]))
+
+
+def test_words_are_checked_in_every_branch_and_not_in_the_code():
+    text = "{space, plural, one {# workspace} other {# oops}}"
+    assert sorted(p[2] for p in sl.lint({"k": text}, glossary={"workspace": "project", "space": "project"})) == ["glossary: 'workspace', use 'project'", "stock phrase: 'oops'"]
+
+
+def test_lost_placeholders_with_a_format_or_a_hyphen():
+    for src, loc in (("Pay {{amount, currency}}", "Payer"), ("Hi {{- name}}", "Salut"), ("Hi {user-name}", "Salut"), ("Pay %(price).2f", "Payer"), ("%(n)05d left", "reste")):
+        code, text = run({"en.json": {"k": src}, "fr.json": {"k": loc}}, "en.json", "--compare", "fr.json")
+        assert code == 1 and "placeholders differ" in text, (src, text)
+        assert run({"en.json": {"k": src}, "fr.json": {"k": src + " !"}}, "en.json", "--compare", "fr.json")[0] == 0, src
+
+
+def test_a_comma_before_and_with_placeholders():
+    c = chr(44)
+    for text in ("{a}, {b}" + c + " and {c} liked this", "Ann, Ben" + c + " and {count} others", "%s, %s" + c + " or %s", "{{a}}, {{b}}" + c + " and {{c}}"):
+        assert len(sl.punctuation({"k": text}, "en")) == 1, text
+    for text in ("{a}, {b} and {c} liked this", "Hi {name}" + c + " and welcome", "{n, plural, one {# file} other {# files}} and {m}"):
+        assert sl.punctuation({"k": text}, "en") == [], text
+
+
+def test_escapes_in_a_script_file():
+    got = sl.read_object(r"""export default { a: 'Done \u2014 saved', b: 'We\u{2019}re \x41', c: '\ud83d\ude00', d: 'C:\\u2014', e: 'one \
+two\n', f: 'It\'s' };""")
+    assert got == {"a": "Done " + chr(0x2014) + " saved", "b": "We" + chr(0x2019) + "re A", "c": chr(0x1F600), "d": "C:\\u2014", "e": "one two\n", "f": "It's"}, got
+    assert run({"en.ts": r"export default { a: 'Done \u2014 saved' };"}, "en.ts")[0] == 1
+
+
+def test_a_yaml_file_is_not_read_in_part():
+    code, text = run({"en.yml": 'a: "Fine"\nb: Oops\n'}, "en.yml")
+    assert code == 2 and "nothing was checked" in text and "YAML" in text, text

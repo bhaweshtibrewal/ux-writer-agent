@@ -2,6 +2,15 @@
 
 All notable changes to UX Writer are listed here. Versions follow semantic versioning.
 
+## v0.4.4
+
+- The length check counts what a reader sees: the longest plural branch without the code around it. Before, `{count, plural, one {# file} other {# files}}` counted as 45 characters.
+- A lost placeholder with a format or a hyphen is found: `{{amount, currency}}`, `{{- name}}`, `{user-name}` or `%(price).2f`. Before, the check said 0 problems.
+- A comma before the final "and" is also found in a list with placeholders, such as names and a count.
+- A sign written as a code in a TS or JS file is read as the sign itself, so a long dash written that way is flagged.
+- The name of an ICU argument no longer counts as a glossary word.
+- A YAML file stops the run. Before, only its quoted lines were read and the rest passed unseen.
+
 ## v0.4.3
 
 - The public text no longer names specific AI tools: it says any AI assistant or agent.

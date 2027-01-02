@@ -25,8 +25,10 @@ import sys
 STOCK = ["oops", "something went wrong", "please try again later", "we're excited", "seamless", "simply",
          "unlock", "leverage", "at your fingertips", "game-changer", "whoops"]
 TOKEN = re.compile(r"""//[^\n]*|/\*.*?\*/|(['"`])((?:\\.|(?!\1).)*)\1|([A-Za-z_$][\w$-]*|\d+)|([{}\[\]:+])""", re.S)
-PRINTF = re.compile(r"%\((\w+)\)[sdif]|(%(?:\d+\$)?[-+0#]*\d*(?:\.\d+)?(?:hh|h|ll|l|z)?[sd]|"
+PRINTF = re.compile(r"%\((\w+)\)[-+0# ]*\d*(?:\.\d+)?[sdifuxXeEgGc]|(%(?:\d+\$)?[-+0#]*\d*(?:\.\d+)?(?:hh|h|ll|l|z)?[sd]|"
                     r"%(?:\d+\$)?[-+0#]*\d*(?:\.\d+)?l?[@fiuxXeEgGc](?!\w))")
+DOUBLE = re.compile(r"\{\{\s*-?\s*([\w.-]+)\s*(?:,[^{}]*)?\}\}")  # {{name}}, {{- name}} and {{amount, currency}}
+ESCAPE = re.compile(r"\\(?:u\{([0-9a-fA-F]{1,6})\}|u([0-9a-fA-F]{4})|x([0-9a-fA-F]{2})|(.))", re.S)
 PLURALS = {"zero", "one", "two", "few", "many", "other"}
 
 
@@ -44,12 +46,12 @@ def icu(s):
     """(names at the top level, names inside branches, [(name, kind, keywords)]) of the {..} parts of a message."""
     top, inner, forks, i = [], [], [], 0
     while (i := s.find("{", i)) >= 0:
-        if s.startswith("{{", i) and (m := re.match(r"\{\{\s*([\w.]+)\s*\}\}", s[i:])):
+        if m := DOUBLE.match(s, i):
             top.append(m.group(1))
-            i += m.end()
+            i = m.end()
             continue
         end = _close(s, i)
-        m = re.match(r"\s*([\w.]+)\s*(?:,\s*(\w+)\s*(?:,(.*))?)?$", s[i + 1:end], re.S) if end > 0 else None
+        m = re.match(r"\s*([\w.-]+)\s*(?:,\s*(\w+)\s*(?:,(.*))?)?$", s[i + 1:end], re.S) if end > 0 else None
         if m:
             top.append(m.group(1))
             if (m.group(2) or "").lower() in ("plural", "select", "selectordinal"):
@@ -103,6 +105,16 @@ def flatten(obj, prefix="", unread=None):
     return out
 
 
+def unescape(raw):
+    """The text of a quoted JS string: \\n, \\u2014, \\u{2014}, \\x41 and a line that goes on after a backslash."""
+    def one(m):
+        code = m.group(1) or m.group(2) or m.group(3)
+        if code:
+            return chr(int(code, 16)) if int(code, 16) < 0x110000 else m.group(0)
+        return {"n": "\n", "t": "\t", "\n": ""}.get(m.group(4), m.group(4))
+    return ESCAPE.sub(one, raw).encode("utf-16-le", "surrogatepass").decode("utf-16-le", "replace")  # two halves make one sign
+
+
 def read_object(text, unread=None):
     """The texts of a TS/JS object: any layout, nested, with comments. Values that are code go to unread."""
     toks = [m for m in TOKEN.finditer(text) if m.group(1) or m.group(3) or m.group(4)]
@@ -119,7 +131,7 @@ def read_object(text, unread=None):
     def value(i, key):
         parts = []
         while i < len(toks) and toks[i].group(1):
-            parts.append(re.sub(r"\\(.)", lambda m: {"n": "\n", "t": "\t", "u": "\\u"}.get(m.group(1), m.group(1)), word[i], flags=re.S))
+            parts.append(unescape(word[i]))
             if mark[i + 1] != "+":
                 break
             i += 2
@@ -153,6 +165,8 @@ def read_object(text, unread=None):
 def load(path, unread=None):
     p = pathlib.Path(path)
     text = read_text(p)
+    if p.suffix.lower() in (".yml", ".yaml"):
+        raise Stop(f"{path} is YAML. This reads JSON and TS/JS objects only, so save it as JSON first")
     out = flatten(json.loads(text), "", unread) if p.suffix.lower() == ".json" else read_object(text, unread)
     if not out:
         raise Stop(f"{path} holds no strings")
@@ -174,9 +188,28 @@ def icu_problems(s, base=None):
     return probs
 
 
-def visible_text(s):
-    """Text a user reads: ICU plural branches kept, placeholder names removed."""
-    return re.sub(r"\{\s*[A-Za-z_][\w.]*\s*\}|\{\{[^}]*\}\}|%\(\w+\)s|%[sd]", "", s)
+def visible_text(s, longest=False):
+    """Text a reader can see: placeholders removed, every ICU branch kept. With longest, only the longest branch."""
+    out, i = [], 0
+    while (k := s.find("{", i)) >= 0:
+        out.append(s[i:k])
+        if m := DOUBLE.match(s, k):
+            i = m.end()
+            continue
+        end = _close(s, k)
+        m = re.match(r"\s*[\w.-]+\s*(?:,\s*(\w+)\s*(?:,(.*))?)?$", s[k + 1:end], re.S) if end > 0 else None
+        if not m:
+            out.append("{")
+            i = k + 1
+            continue
+        if (m.group(1) or "").lower() in ("plural", "select", "selectordinal"):
+            rest, seen, j = m.group(2) or "", [], 0
+            while (a := rest.find("{", j)) >= 0 and (stop := _close(rest, a)) >= 0:
+                seen.append(visible_text(rest[a + 1:stop], longest))
+                j = stop + 1
+            out.append(max(seen, key=len, default="") if longest else " | ".join(seen))
+        i = end + 1
+    return PRINTF.sub("", "".join(out) + s[i:])
 
 
 def load_glossary(path):
@@ -214,8 +247,9 @@ def lint(base, others=None, max_len=None, limits=None, glossary=None, stock=None
     for key, s in base.items():
         limit = limits.get(key, max_len)
         text = visible_text(s)
-        if limit and len(text) > limit:
-            probs.append((base_name, key, f"{len(text)} characters, over the {limit} limit"))
+        size = len(visible_text(s, longest=True))
+        if limit and size > limit:
+            probs.append((base_name, key, f"{size} characters, over the {limit} limit"))
         low = plain(text)
         probs += [(base_name, key, p) for p in icu_problems(s)]
         for word, use in glossary.items():
@@ -286,6 +320,7 @@ def _pick(cli, facts, key, cast, default):
         return default
 
 
+FILLED = re.compile(DOUBLE.pattern + r"|\{\s*[\w.-]+\s*\}")  # a placeholder in a list stands for a word
 SERIAL_COMMA = re.compile(r"\b[\w'-]+(?: [\w'-]+){0,3}, [\w'-]+(?: [\w'-]+){0,3}, (?:and|or) \w+", re.I)
 
 
@@ -295,7 +330,7 @@ def punctuation(strings, name, long_dash="flag", serial_comma="flag"):
     for key, text in strings.items():
         if long_dash == "flag" and chr(0x2014) in text:
             probs.append((name, key, "long dash: use a full stop, comma or colon"))
-        if serial_comma == "flag" and SERIAL_COMMA.search(text):
+        if serial_comma == "flag" and SERIAL_COMMA.search(PRINTF.sub("x", FILLED.sub("x", text))):
             probs.append((name, key, "comma before the final and/or"))
     return probs
 
